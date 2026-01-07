@@ -1,0 +1,51 @@
+.status__section {
+    width: 100%;
+    min-width: 272px;
+    border-radius: 5px;
+    border: 1px dashed grey;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.ready::before, .success::before, .failed::before {
+    line-height: 0.9;
+    font-size: 1.5em;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.ready { color: #555555; }
+
+.ready::before {
+    content: '\2022';
+    color: orange;
+    font-size: 2em;
+}
+
+.pending::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: text-top;
+  border: 0.2em solid lightblue;
+  border-right-color: orange;
+  animation: l2 1s infinite linear;
+}
+
+@keyframes l2 {to{transform: rotate(1turn)}}
+
+.success::before {
+    content: "\2714";
+    color: #5cb85c;
+}
+
+.failed::before {
+    content: "\292C";
+    color: darkred;
+}
